@@ -61,7 +61,7 @@ export default function TransformationEdge() {
 
   return (
     <section id="ai-edge" className="relative py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #0A1F35 0%, #0E2841 50%, #071628 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 50% 48%, rgba(75,123,245,0.17) 0%, transparent 46%), linear-gradient(180deg, #153953 0%, #173d5c 50%, #102e49 100%)' }}>
       {/* Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(34,83,210,0.12) 0%, transparent 60%)', filter: 'blur(60px)' }} />

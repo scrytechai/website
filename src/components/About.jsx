@@ -87,7 +87,7 @@ export default function About() {
 
   return (
     <section id="about" className="relative py-20 sm:py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #071628 0%, #0A1F35 50%, #071628 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 8% 28%, rgba(75,123,245,0.17) 0%, transparent 42%), radial-gradient(ellipse at 92% 76%, rgba(240,156,36,0.09) 0%, transparent 34%), linear-gradient(180deg, #112f4b 0%, #173d5c 50%, #102b45 100%)' }}>
       {/* Background dots */}
       <div className="absolute inset-0 bg-dots opacity-30" aria-hidden="true" />
 
@@ -223,7 +223,7 @@ export default function About() {
               </div>
               <div className="w-px h-8 bg-white/10 mx-2" />
               <div>
-                <p className="text-white/80 font-medium text-sm">hello@scrytechai.com</p>
+                <p className="text-white/80 font-medium text-sm">scrytechai@gmail.com</p>
                 <p className="text-white/45 text-xs">scrytechai.com</p>
               </div>
             </div>

@@ -9,6 +9,24 @@ import AgenticWay from './components/AgenticWay'
 import WhyUs from './components/WhyUs'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import PrivacyPolicy from './components/PrivacyPolicy'
+import TermsOfService from './components/TermsOfService'
+import CookiePolicy from './components/CookiePolicy'
+
+const legalPages = {
+  'privacy-policy': {
+    component: PrivacyPolicy,
+    title: 'Privacy Policy',
+  },
+  'terms-of-service': {
+    component: TermsOfService,
+    title: 'Terms of Service',
+  },
+  'cookie-policy': {
+    component: CookiePolicy,
+    title: 'Cookie Policy',
+  },
+}
 
 // Scroll-to-top button
 function ScrollToTop() {
@@ -53,8 +71,8 @@ function LoadingScreen({ onDone }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center"
-      style={{ background: '#071628' }}
+      className="loading-screen fixed inset-0 z-[100] flex items-center justify-center"
+      style={{ background: '#102b45' }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
       role="status"
@@ -68,39 +86,7 @@ function LoadingScreen({ onDone }) {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <svg viewBox="0 0 100 100" className="w-20 h-20" fill="none">
-            <defs>
-              <linearGradient id="loadingBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4B7BF5"/>
-                <stop offset="100%" stopColor="#2253D2"/>
-              </linearGradient>
-              <linearGradient id="loadingOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFBE5C"/>
-                <stop offset="100%" stopColor="#F09C24"/>
-              </linearGradient>
-            </defs>
-            <motion.path
-              d="M50 18 C34 18 24 28 24 38 C20 39 17 42 17 46 C17 50 20 53 24 54 C24 66 34 80 50 80 L50 18Z"
-              fill="url(#loadingBlue)"
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-            />
-            <motion.path
-              d="M50 18 C66 18 76 28 76 38 C80 39 83 42 83 46 C83 50 80 53 76 54 C76 66 66 80 50 80 L50 18Z"
-              fill="url(#loadingOrange)"
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-            />
-            <motion.circle
-              cx="50" cy="49" r="6"
-              fill="white"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.5, type: 'spring', stiffness: 300 }}
-            />
-          </svg>
+          <img src={`${import.meta.env.BASE_URL}brand/image2.png`} alt="" className="w-28 h-28 object-contain" />
         </motion.div>
 
         <motion.div
@@ -136,6 +122,34 @@ function LoadingScreen({ onDone }) {
 
 export default function App() {
   const [loading, setLoading] = useState(true)
+  const legalPage = legalPages[new URLSearchParams(window.location.search).get('page')]
+  const [themeMode, setThemeMode] = useState(() => {
+    const savedTheme = window.localStorage.getItem('scrytechai-theme')
+    return ['auto', 'day', 'night'].includes(savedTheme) ? savedTheme : 'auto'
+  })
+  const [currentTime, setCurrentTime] = useState(() => Date.now())
+  const theme = themeMode === 'auto'
+    ? new Date(currentTime).getHours() >= 7 && new Date(currentTime).getHours() < 19 ? 'day' : 'night'
+    : themeMode
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme === 'day' ? 'light' : 'dark'
+    window.localStorage.setItem('scrytechai-theme', themeMode)
+  }, [theme, themeMode])
+
+  useEffect(() => {
+    document.title = legalPage
+      ? `${legalPage.title} | ScrytechAI`
+      : 'ScrytechAI — Intelligent. Scalable. Future-Ready.'
+  }, [legalPage])
+
+  useEffect(() => {
+    if (themeMode !== 'auto') return undefined
+
+    const timer = window.setInterval(() => setCurrentTime(Date.now()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [themeMode])
 
   return (
     <>
@@ -148,13 +162,15 @@ export default function App() {
         {loading && <LoadingScreen key="loader" onDone={() => setLoading(false)} />}
       </AnimatePresence>
 
-      {!loading && (
+      {!loading && legalPage && <legalPage.component />}
+
+      {!loading && !legalPage && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <Navbar />
+          <Navbar theme={theme} themeMode={themeMode} onThemeChange={setThemeMode} />
           <main id="main-content" tabIndex={-1}>
             <Hero />
             <About />

@@ -141,15 +141,15 @@ function TechMarquee() {
   const doubled = [...TECH_STACK, ...TECH_STACK]
   return (
     <div className="relative overflow-hidden" aria-hidden="true">
-      <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to right, #071628, transparent)' }} />
-      <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to left, #071628, transparent)' }} />
+      <div className="hero-tech-marquee-fade hero-tech-marquee-fade-left absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+        style={{ background: 'linear-gradient(to right, #102b45, transparent)' }} />
+      <div className="hero-tech-marquee-fade hero-tech-marquee-fade-right absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+        style={{ background: 'linear-gradient(to left, #102b45, transparent)' }} />
       <div className="flex gap-2 w-max animate-marquee-track py-2">
         {doubled.map((item, i) => (
           <span
             key={i}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap select-none"
+            className="hero-tech-marquee-item flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap select-none"
             style={{
               background: 'rgba(255,255,255,0.04)',
               border: '1px solid rgba(255,255,255,0.07)',
@@ -335,7 +335,7 @@ export default function Hero() {
       id="hero"
       aria-label="Hero — ScrytechAI AI-First Engineering Partner"
       className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-      style={{ background: 'linear-gradient(150deg, #071628 0%, #0A1F35 40%, #0E2841 70%, #071628 100%)' }}
+      style={{ background: 'radial-gradient(ellipse at 18% 22%, rgba(75,123,245,0.22) 0%, transparent 42%), radial-gradient(ellipse at 84% 70%, rgba(240,156,36,0.12) 0%, transparent 36%), linear-gradient(150deg, #102b45 0%, #153a5c 44%, #1a4264 70%, #102b45 100%)' }}
     >
       {/* Background grid — decorative */}
       <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
@@ -484,28 +484,28 @@ export default function Hero() {
           </p>
           <TechMarquee />
         </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          className="relative z-10 flex flex-col items-center gap-2 text-white/30 mt-5 sm:mt-7"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+          aria-hidden="true"
+        >
+          <span className="text-xs tracking-widest uppercase">Scroll</span>
+          <motion.div
+            className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent"
+            animate={{ scaleY: [0, 1, 0], y: [0, 0, 8] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          />
+        </motion.div>
       </div>
 
       {/* Bottom gradient fade — decorative */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{ background: 'linear-gradient(to bottom, transparent, #071628)' }}
+      <div className="hero-bottom-fade absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, transparent, #102b45)' }}
         aria-hidden="true" />
-
-      {/* Scroll indicator — decorative */}
-      <motion.div
-        className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        aria-hidden="true"
-      >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <motion.div
-          className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent"
-          animate={{ scaleY: [0, 1, 0], y: [0, 0, 8] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
-      </motion.div>
     </section>
   )
 }
@@ -513,164 +513,31 @@ export default function Hero() {
 function HeroVisual() {
   return (
     <div className="relative w-[460px] h-[440px]" role="presentation">
-
-      {/* Subtle dot-grid background */}
       <div
-        className="absolute inset-0 rounded-3xl pointer-events-none"
+        className="absolute -inset-8 rounded-[32px] pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(circle, rgba(34,83,210,0.18) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-          maskImage: 'radial-gradient(ellipse 85% 85% at 50% 50%, black 30%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 85% 85% at 50% 50%, black 30%, transparent 100%)',
+          background: 'radial-gradient(ellipse at 45% 55%, rgba(34,83,210,0.38), transparent 68%)',
+          filter: 'blur(18px)',
         }}
         aria-hidden="true"
       />
-
-      {/* 2×2 dashboard grid */}
-      <div className="grid grid-cols-2 grid-rows-2 gap-3 h-full">
-
-        {/* Card 1 — Agent Network */}
-        <motion.div
-          className="glass-card p-4 flex flex-col overflow-hidden"
-          initial={{ opacity: 0, scale: 0.86, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ scale: 1.02 }}
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-semibold text-white/65">Agent Network</span>
-            <span className="flex items-center gap-1">
-              <motion.span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ background: '#4EA72E', boxShadow: '0 0 6px #4EA72E' }}
-                animate={{ opacity: [1, 0.2, 1] }}
-                transition={{ duration: 1.1, repeat: Infinity }}
-                aria-hidden="true"
-              />
-              <span className="text-[9px] font-bold" style={{ color: '#4EA72E' }}>LIVE</span>
-            </span>
-          </div>
-          <AgentDots />
-          <div className="mt-auto pt-2 border-t border-white/[0.05]">
-            <span className="text-[9px] text-white/35">6 / 6 Agents Online</span>
-          </div>
-        </motion.div>
-
-        {/* Card 2 — AI Accuracy */}
-        <motion.div
-          className="glass-card p-4 flex flex-col items-center justify-center gap-1"
-          initial={{ opacity: 0, scale: 0.86, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ scale: 1.02 }}
-        >
-          <span className="text-[11px] font-semibold text-white/65 self-start mb-1">AI Accuracy</span>
-          <CircularGauge value={98} color="#2253D2" />
-          <div className="flex items-center gap-1 text-[10px]">
-            <span style={{ color: '#4EA72E' }}>&#8593; 2.3%</span>
-            <span className="text-white/35">this sprint</span>
-          </div>
-        </motion.div>
-
-        {/* Card 3 — Dev Velocity */}
-        <motion.div
-          className="glass-card p-4 flex flex-col gap-2"
-          initial={{ opacity: 0, scale: 0.86, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ scale: 1.02 }}
-        >
-          <span className="text-[11px] font-semibold text-white/65">Dev Velocity</span>
-          <MiniBarChart bars={[55, 70, 60, 85, 74, 92]} color="#F09C24" />
-          <div className="flex items-baseline gap-1.5 mt-auto">
-            <span
-              className="text-2xl font-black"
-              style={{ background: 'linear-gradient(135deg, #FFBE5C, #F09C24)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
-            >10×</span>
-            <span className="text-[10px] text-white/40">faster delivery</span>
-          </div>
-        </motion.div>
-
-        {/* Card 4 — Workflow Automation */}
-        <motion.div
-          className="glass-card p-4 flex flex-col gap-2.5"
-          initial={{ opacity: 0, scale: 0.86, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.65, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ scale: 1.02 }}
-        >
-          <span className="text-[11px] font-semibold text-white/65">Workflow Automation</span>
-          <div className="flex-1 flex flex-col justify-center gap-2.5">
-            <AnimatedProgressBar label="Manual tasks ↓" value={75} color="#2253D2" />
-            <AnimatedProgressBar label="Auto-testing" value={92} color="#F09C24" />
-            <AnimatedProgressBar label="Code quality" value={98} color="#2253D2" />
-          </div>
-        </motion.div>
-
-      </div>
-
-      {/* Center orb — floats over the 4 cards */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2, type: 'spring', stiffness: 220, damping: 20 }}
-        >
-          {/* Ambient glow */}
-          <div
-            className="absolute rounded-2xl"
-            style={{
-              inset: '-22px',
-              background: 'radial-gradient(ellipse at center, rgba(34,83,210,0.55) 0%, rgba(240,156,36,0.25) 55%, transparent 70%)',
-              filter: 'blur(20px)',
-            }}
-            aria-hidden="true"
-          />
-          {/* Glass card */}
-          <div
-            className="relative w-[76px] h-[76px] rounded-[22px] flex items-center justify-center"
-            style={{
-              background: 'rgba(10,24,42,0.97)',
-              border: '1px solid rgba(34,83,210,0.5)',
-              boxShadow: '0 0 0 5px rgba(7,22,40,0.92), 0 8px 40px rgba(34,83,210,0.5)',
-            }}
-          >
-            <svg viewBox="0 0 40 40" className="w-11 h-11" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="vBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#4B7BF5"/>
-                  <stop offset="100%" stopColor="#2253D2"/>
-                </linearGradient>
-                <linearGradient id="vOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFBE5C"/>
-                  <stop offset="100%" stopColor="#F09C24"/>
-                </linearGradient>
-              </defs>
-              <path d="M20 8C14 8 10 12 10 16C8 16.5 7 18 7 20C7 22 8 23.5 10 24C10 28 14 32 20 32L20 8Z" fill="url(#vBlue)"/>
-              <path d="M20 8C26 8 30 12 30 16C32 16.5 33 18 33 20C33 22 32 23.5 30 24C30 28 26 32 20 32L20 8Z" fill="url(#vOrange)"/>
-              <circle cx="20" cy="20" r="3.5" fill="white"/>
-              <circle cx="13" cy="16" r="1.5" fill="#4B7BF5"/>
-              <circle cx="11" cy="21" r="1.2" fill="#2253D2"/>
-              <line x1="20" y1="14" x2="27" y2="14" stroke="#F09C24" strokeWidth="1.5" strokeLinecap="round"/>
-              <line x1="20" y1="20" x2="28" y2="20" stroke="#F09C24" strokeWidth="1.5" strokeLinecap="round"/>
-              <circle cx="27" cy="14" r="1.5" fill="#FFBE5C"/>
-              <circle cx="28" cy="20" r="1.5" fill="#FFBE5C"/>
-            </svg>
-          </div>
-          {/* Expanding pulse rings */}
-          {[0, 1].map(i => (
-            <motion.div
-              key={i}
-              className="absolute rounded-[22px]"
-              style={{ inset: 0, border: `1px solid rgba(34,83,210,${0.55 - i * 0.2})` }}
-              animate={{ scale: [1, 2.1 + i * 0.5], opacity: [0.8, 0] }}
-              transition={{ duration: 2.5 + i * 0.5, delay: i * 1.2, repeat: Infinity, ease: 'easeOut' }}
-              aria-hidden="true"
-            />
-          ))}
-        </motion.div>
-      </div>
+      <motion.div
+        className="absolute inset-0 overflow-hidden rounded-[28px] border border-white/10"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}brand/image3.png)`,
+          backgroundSize: 'cover',
+          backgroundPosition: '52% center',
+          boxShadow: '0 24px 80px rgba(34,83,210,0.32), inset 0 1px 0 rgba(255,255,255,0.12)',
+        }}
+        whileHover={{ scale: 1.015, y: -4 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(135deg, rgba(7,22,40,0.12), rgba(34,83,210,0.08) 55%, rgba(240,156,36,0.10))' }}
+          aria-hidden="true"
+        />
+      </motion.div>
     </div>
   )
 }

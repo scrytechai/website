@@ -60,7 +60,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative py-20 sm:py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #071628 0%, #0A1F35 50%, #071628 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 88% 18%, rgba(75,123,245,0.18) 0%, transparent 40%), radial-gradient(ellipse at 10% 82%, rgba(240,156,36,0.12) 0%, transparent 36%), linear-gradient(180deg, #112f4b 0%, #173d5d 50%, #102b45 100%)' }}>
       <div className="absolute inset-0 bg-circuit opacity-60" aria-hidden="true" />
       <div className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(34,83,210,0.1) 0%, transparent 65%)', filter: 'blur(50px)' }}
@@ -97,7 +97,7 @@ export default function Contact() {
           <FadeInUp delay={0.1} className="lg:col-span-2">
             <div className="space-y-4 sm:space-y-6">
               {[
-                { icon: HiMail, label: 'Email Us', value: 'scrytechai@gmail.com', sub: 'We respond within 24 hours', color: '#2253D2', href: 'mailto:hello@scrytechai.com' },
+                { icon: HiMail, label: 'Email Us', value: 'scrytechai@gmail.com', sub: 'We respond within 24 hours', color: '#2253D2', href: 'mailto:scrytechai@gmail.com' },
                 { icon: HiGlobe, label: 'Website', value: 'scrytechai.com', sub: 'Learn more about our work', color: '#F09C24', href: 'https://scrytechai.com' },
                 { icon: HiLocationMarker, label: 'Headquarters', value: 'Pune, Maharashtra', sub: 'India', color: '#2253D2', href: null },
               ].map((item) => (

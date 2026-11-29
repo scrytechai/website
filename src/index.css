@@ -17,7 +17,7 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-    background-color: #071628;
+    background-color: #102b45;
     color: #ffffff;
     overflow-x: hidden;
     line-height: 1.6;
@@ -143,18 +143,21 @@
 @layer components {
   /* Glass Morphism Card */
   .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+    @apply backdrop-blur-xl border border-white/10 rounded-3xl;
+    background: rgba(255, 255, 255, 0.075);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.1);
   }
 
   .glass-card-blue {
-    @apply bg-white/5 backdrop-blur-xl border border-brand-blue/20 rounded-3xl;
-    box-shadow: 0 8px 32px rgba(34, 83, 210, 0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+    @apply backdrop-blur-xl border border-brand-blue/20 rounded-3xl;
+    background: linear-gradient(135deg, rgba(75, 123, 245, 0.12), rgba(255, 255, 255, 0.055));
+    box-shadow: 0 8px 32px rgba(34, 83, 210, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
   }
 
   .glass-card-orange {
-    @apply bg-white/5 backdrop-blur-xl border border-brand-orange/20 rounded-3xl;
-    box-shadow: 0 8px 32px rgba(240, 156, 36, 0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+    @apply backdrop-blur-xl border border-brand-orange/20 rounded-3xl;
+    background: linear-gradient(135deg, rgba(255, 190, 92, 0.11), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 8px 32px rgba(240, 156, 36, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
   }
 
   /* Gradient Text */
@@ -283,6 +286,25 @@
 
   .nav-link:hover::after, .nav-link.active::after {
     @apply w-full;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  }
+
+  .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
   }
 
   /* Divider */
@@ -502,4 +524,183 @@ img, canvas, video {
 /* Circuit pattern overlay */
 .bg-circuit {
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232253D2' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme='day'] {
+  color-scheme: light;
+  background: #eaf2fa;
+}
+
+html[data-theme='day'] body {
+  background: #eaf2fa;
+  color: #102b45;
+}
+
+html[data-theme='day'] section[id] {
+  background: linear-gradient(145deg, #f3f8fd, #e8f1fa 55%, #f5f8fc) !important;
+}
+
+html[data-theme='day'] #hero {
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(75, 123, 245, 0.18), transparent 42%),
+    radial-gradient(ellipse at 84% 70%, rgba(240, 156, 36, 0.12), transparent 36%),
+    linear-gradient(145deg, #edf5fd, #dceaf8 54%, #f2f6fb) !important;
+}
+
+html[data-theme='day'] .hero-tech-marquee-item {
+  color: #334e68 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(34, 83, 210, 0.16) !important;
+  box-shadow: 0 2px 8px rgba(16, 43, 69, 0.06);
+}
+
+html[data-theme='day'] .hero-tech-marquee-fade-left {
+  background: linear-gradient(to right, #edf5fd, transparent) !important;
+}
+
+html[data-theme='day'] .hero-tech-marquee-fade-right {
+  background: linear-gradient(to left, #f2f6fb, transparent) !important;
+}
+
+html[data-theme='day'] .hero-bottom-fade {
+  background: linear-gradient(to bottom, transparent, #f2f6fb) !important;
+}
+
+html[data-theme='day'] .site-header:not(.bg-transparent) {
+  background: rgba(245, 249, 253, 0.92) !important;
+  border-color: rgba(16, 43, 69, 0.12) !important;
+  box-shadow: 0 4px 24px rgba(16, 43, 69, 0.12) !important;
+}
+
+html[data-theme='day'] .site-mobile-menu {
+  background: rgba(245, 249, 253, 0.98) !important;
+  border-color: rgba(16, 43, 69, 0.12) !important;
+}
+
+html[data-theme='day'] .site-footer {
+  background: linear-gradient(135deg, #dceaf8, #eaf2fa 55%, #dceaf8) !important;
+  border-color: rgba(34, 83, 210, 0.18) !important;
+}
+
+html[data-theme='day'] .glass-card,
+html[data-theme='day'] .glass-card-blue,
+html[data-theme='day'] .glass-card-orange,
+html[data-theme='day'] .service-card {
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(34, 83, 210, 0.14);
+  box-shadow: 0 8px 28px rgba(28, 62, 96, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='day'] [class~='text-white'] {
+  color: #102b45 !important;
+}
+
+html[data-theme='day'] [class*='text-white/'] {
+  color: #536a80 !important;
+}
+
+html[data-theme='day'] [class~='text-brand-orange'] {
+  color: #995600 !important;
+}
+
+html[data-theme='day'] .gradient-text-orange,
+html[data-theme='day'] .gradient-text-brand {
+  background-image: linear-gradient(135deg, #2253d2 0%, #a45b00 100%);
+}
+
+html[data-theme='day'] nav button[aria-current='true'] {
+  background: rgba(34, 83, 210, 0.1) !important;
+}
+
+html[data-theme='day'] .btn-primary,
+html[data-theme='day'] .btn-primary [class~='text-white'],
+html[data-theme='day'] .skip-link,
+html[data-theme='day'] .shadow-glass-blue {
+  color: #ffffff !important;
+}
+
+html[data-theme='day'] .btn-orange {
+  color: #102b45 !important;
+}
+
+html[data-theme='day'] .btn-secondary {
+  color: #173a59 !important;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(34, 83, 210, 0.2);
+}
+
+html[data-theme='day'] .theme-toggle {
+  color: #173a59;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(34, 83, 210, 0.2);
+}
+
+html[data-theme='day'] .theme-toggle:hover {
+  background: #ffffff;
+  border-color: rgba(34, 83, 210, 0.4);
+}
+
+html[data-theme='day'] input,
+html[data-theme='day'] textarea,
+html[data-theme='day'] select {
+  color: #102b45 !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(34, 83, 210, 0.2) !important;
+}
+
+html[data-theme='day'] input::placeholder,
+html[data-theme='day'] textarea::placeholder {
+  color: #71859a !important;
+}
+
+html[data-theme='day'] option {
+  color: #102b45 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme='day'] .loading-screen {
+  background: #eaf2fa !important;
+}
+
+html[data-theme='day'] ::-webkit-scrollbar-track {
+  background: #eaf2fa;
+}
+
+html[data-theme='day'] ::-webkit-scrollbar-thumb {
+  background: rgba(34, 83, 210, 0.4);
+}
+
+html[data-theme='night'] {
+  color-scheme: dark;
+  background: #071628;
+}
+
+html[data-theme='night'] body {
+  background: #071628;
+  color: #ffffff;
+}
+
+html[data-theme='night'] section[id] {
+  background: linear-gradient(150deg, #071628 0%, #0a1f35 55%, #0e2841 100%) !important;
+}
+
+html[data-theme='night'] #hero {
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(34, 83, 210, 0.22), transparent 42%),
+    radial-gradient(ellipse at 84% 70%, rgba(240, 156, 36, 0.13), transparent 36%),
+    linear-gradient(150deg, #071628 0%, #0a1f35 45%, #0e2841 72%, #071628 100%) !important;
+}
+
+html[data-theme='night'] .site-footer {
+  background: #050e1a !important;
+  border-color: rgba(34, 83, 210, 0.15) !important;
+}
+
+html[data-theme='night'] .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='night'] .loading-screen {
+  background: #071628 !important;
 }

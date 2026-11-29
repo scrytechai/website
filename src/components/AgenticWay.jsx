@@ -99,7 +99,7 @@ export default function AgenticWay() {
 
   return (
     <section id="agentic" className="relative py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #071628 0%, #0A1F35 50%, #071628 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 92% 18%, rgba(240,156,36,0.13) 0%, transparent 38%), radial-gradient(ellipse at 8% 72%, rgba(75,123,245,0.16) 0%, transparent 42%), linear-gradient(180deg, #102e49 0%, #173d5c 50%, #102b45 100%)' }}>
       {/* Background */}
       <div className="absolute inset-0 bg-dots opacity-25" />
       <div className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"

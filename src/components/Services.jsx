@@ -126,7 +126,7 @@ export default function Services() {
 
   return (
     <section id="services" className="relative py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #071628 0%, #0A1F35 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 92% 28%, rgba(240,156,36,0.14) 0%, transparent 38%), radial-gradient(ellipse at 8% 78%, rgba(75,123,245,0.15) 0%, transparent 42%), linear-gradient(180deg, #102d48 0%, #173c5c 100%)' }}>
       {/* Background */}
       <div className="absolute inset-0 bg-grid opacity-40" />
       <div className="absolute inset-0 bg-circuit" />

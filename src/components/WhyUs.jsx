@@ -84,7 +84,7 @@ function FadeInUp({ children, delay = 0 }) {
 export default function WhyUs() {
   return (
     <section id="why-us" className="relative py-20 sm:py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #071628 0%, #0E2841 50%, #071628 100%)' }}>
+      style={{ background: 'radial-gradient(ellipse at 20% 76%, rgba(75,123,245,0.19) 0%, transparent 42%), radial-gradient(ellipse at 88% 22%, rgba(240,156,36,0.1) 0%, transparent 36%), linear-gradient(180deg, #102d48 0%, #173d5d 50%, #102b45 100%)' }}>
       <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
       <div className="absolute bottom-0 left-1/4 w-[600px] h-[400px] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(34,83,210,0.12) 0%, transparent 65%)', filter: 'blur(50px)' }}
