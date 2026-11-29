@@ -215,13 +215,15 @@ export default function About() {
         {/* Location chip */}
         <FadeInUp delay={0.3}>
           <div className="mt-16 flex justify-center">
-            <div className="glass-card px-6 py-3 inline-flex items-center gap-3">
-              <span className="text-xl">📍</span>
-              <div>
-                <p className="text-white/80 font-medium text-sm">Headquarters</p>
-                <p className="text-white/45 text-xs">Pune, Maharashtra, India</p>
+            <div className="glass-card w-full sm:w-auto max-w-full px-6 py-3 flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <span className="text-xl">📍</span>
+                <div>
+                  <p className="text-white/80 font-medium text-sm">Headquarters</p>
+                  <p className="text-white/45 text-xs">Pune, Maharashtra, India</p>
+                </div>
               </div>
-              <div className="w-px h-8 bg-white/10 mx-2" />
+              <div className="w-full sm:w-px h-px sm:h-8 bg-white/10 sm:mx-2" />
               <div>
                 <p className="text-white/80 font-medium text-sm">scrytechai@gmail.com</p>
                 <p className="text-white/45 text-xs">scrytechai.com</p>
