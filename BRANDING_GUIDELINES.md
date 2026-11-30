@@ -11,7 +11,7 @@
 **Founded:** 2026  
 **Headquarters:** Pune, Maharashtra, India  
 **Website:** scrytechai.com  
-**Email:** hello@scrytechai.com  
+**Email:** scrytechai@gmail.com  
 
 ---
 
